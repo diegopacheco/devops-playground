@@ -129,5 +129,5 @@ connect_cluster() {
 stop_cluster() {
   if ! cluster_exists; then return 0; fi
   podman network disconnect "$COMPOSE_NETWORK" "$KIND_NODE" >/dev/null 2>&1 || true
-  podman stop "$KIND_NODE" >/dev/null 2>&1 || true
+  podman stop -t 5 "$KIND_NODE" >/dev/null 2>&1 || true
 }

@@ -7,7 +7,7 @@ if ! podman info >/dev/null 2>&1; then
   exit 0
 fi
 stop_cluster
-compose down >/dev/null 2>&1 || true
+compose down -t 5 >/dev/null 2>&1 || true
 for service in $SERVICES; do
   if is_up "$(port_of "$service")"; then
     echo "$service still holds port $(port_of "$service")" >&2

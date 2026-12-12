@@ -57,6 +57,7 @@ services:
     image: docker.io/apache/devlake-config-ui:v1.0.3
     container_name: dora-config-ui
     restart: always
+    init: true
     ports:
       - "${CONFIG_UI_PORT}:4000"
     environment:

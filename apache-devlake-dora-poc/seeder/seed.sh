@@ -21,6 +21,8 @@ NOW=$(date -u +%s)
 START=$(( NOW - SPAN_DAYS * 86400 ))
 STEP=$(( (SPAN_DAYS - 4) * 86400 / (RELEASES - 1) ))
 
+trap 'exit 143' TERM INT
+
 log() { echo "[seeder] $*"; }
 fail() { echo "[seeder] ERROR: $*" >&2; exit 1; }
 iso() { date -u -d "@$1" +%Y-%m-%dT%H:%M:%SZ; }
