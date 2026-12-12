@@ -59,7 +59,7 @@ check "every one of the last 6 months has production deployments, so the monthly
   "$(mysql_query "select count(distinct date_format(finished_date,'%Y-%m')) from cicd_deployment_commits where environment='PRODUCTION' and result='SUCCESS' and finished_date >= date_sub(now(), interval 160 day)")"
 check "no deployment, PR or incident sits in the future" 0 \
   "$(mysql_query "select (select count(*) from cicd_deployment_commits where finished_date > now()) + (select count(*) from pull_requests where merged_date > now()) + (select count(*) from incidents where resolution_date > now())")"
-check "every merged PR has coding, pickup, review and deploy time" 46 \
+check "all 52 merged PRs have coding, pickup, review and deploy time, since ArgoCD shipped even the Jenkins failures" 52 \
   "$(mysql_query "select count(*) from project_pr_metrics where project_name='fake-shop' and pr_coding_time is not null and pr_pickup_time is not null and pr_review_time is not null and pr_deploy_time is not null")"
 check "9 incidents are tied to the deployment that caused them" 9 \
   "$(mysql_query "select count(*) from project_incident_deployment_relationships where project_name='fake-shop'")"
