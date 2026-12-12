@@ -1,0 +1,5 @@
+FROM docker.io/jenkins/jenkins:lts-jdk21
+ENV JAVA_OPTS="-Djenkins.install.runSetupWizard=false"
+RUN jenkins-plugin-cli --plugins git
+COPY init.groovy.d/ /usr/share/jenkins/ref/init.groovy.d/
+COPY jobs/ /usr/share/jenkins/ref/jobs/

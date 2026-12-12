@@ -1,0 +1,113 @@
+name: devlake-dora-poc
+
+services:
+  mysql:
+    image: docker.io/library/mysql:8.4
+    container_name: dora-mysql
+    restart: always
+    volumes:
+      - mysql-data:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: admin
+      MYSQL_DATABASE: lake
+      MYSQL_USER: merico
+      MYSQL_PASSWORD: merico
+      TZ: UTC
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_bin --skip-log-bin
+
+  devlake:
+    image: docker.io/apache/devlake:v1.0.3
+    container_name: dora-devlake
+    restart: always
+    ports:
+      - "${DEVLAKE_PORT}:8080"
+    volumes:
+      - devlake-logs:/app/logs
+    environment:
+      DB_URL: mysql://merico:merico@mysql:3306/lake?charset=utf8mb4&parseTime=True&loc=UTC
+      ENCRYPTION_SECRET: FAKESHOPDORAPOCSECRETKEYFAKESHOPDORAPOCSECRETKEY12
+      FORCE_MIGRATION: "true"
+      LOGGING_DIR: /app/logs
+      TZ: UTC
+    depends_on:
+      - mysql
+
+  grafana:
+    image: docker.io/apache/devlake-dashboard:v1.0.3
+    container_name: dora-grafana
+    restart: always
+    ports:
+      - "${GRAFANA_PORT}:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+    environment:
+      GF_SERVER_ROOT_URL: "http://localhost:${CONFIG_UI_PORT}/grafana"
+      GF_USERS_DEFAULT_THEME: light
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      MYSQL_URL: mysql:3306
+      MYSQL_DATABASE: lake
+      MYSQL_USER: merico
+      MYSQL_PASSWORD: merico
+      TZ: UTC
+    depends_on:
+      - mysql
+
+  config-ui:
+    image: docker.io/apache/devlake-config-ui:v1.0.3
+    container_name: dora-config-ui
+    restart: always
+    ports:
+      - "${CONFIG_UI_PORT}:4000"
+    environment:
+      DEVLAKE_ENDPOINT: devlake:8080
+      GRAFANA_ENDPOINT: grafana:3000
+      TZ: UTC
+    depends_on:
+      - devlake
+      - grafana
+
+  git-server:
+    build:
+      context: .
+      dockerfile: git-server/Containerfile
+    image: localhost/dora-git-server:latest
+    container_name: dora-git-server
+    restart: always
+    ports:
+      - "${GIT_PORT}:9418"
+    volumes:
+      - git-data:/srv/git
+
+  jenkins:
+    build:
+      context: jenkins
+      dockerfile: Containerfile
+    image: localhost/dora-jenkins:latest
+    container_name: dora-jenkins
+    restart: always
+    ports:
+      - "${JENKINS_PORT}:8080"
+    volumes:
+      - jenkins-home:/var/jenkins_home
+    depends_on:
+      - git-server
+
+  seeder:
+    build:
+      context: seeder
+      dockerfile: Containerfile
+    image: localhost/dora-seeder:latest
+    container_name: dora-seeder
+    restart: "no"
+    depends_on:
+      - jenkins
+      - devlake
+      - git-server
+
+volumes:
+  mysql-data:
+  grafana-data:
+  devlake-logs:
+  git-data:
+  jenkins-home:

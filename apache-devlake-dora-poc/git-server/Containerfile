@@ -1,0 +1,7 @@
+FROM docker.io/library/alpine:3.22
+RUN apk add --no-cache git git-daemon
+COPY fake-app/ /opt/fake-app/
+COPY git-server/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+EXPOSE 9418
+ENTRYPOINT ["/entrypoint.sh"]

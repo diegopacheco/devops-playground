@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="600" viewBox="0 0 1110 600">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;display=swap');
+      .t { font-family: 'Caveat', 'Comic Sans MS', cursive; font-size: 30px; font-weight: 700; text-anchor: middle; fill: #222; }
+      .s { font-family: 'Caveat', 'Comic Sans MS', cursive; font-size: 21px; text-anchor: middle; fill: #444; }
+      .l { font-family: 'Caveat', 'Comic Sans MS', cursive; font-size: 21px; fill: #1f3b73; }
+    </style>
+    <filter id="wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="4"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="1110" height="600" fill="#fffdf7"/>
+  <g filter="url(#wobble)">
+    <rect x="60" y="60" width="230" height="100" rx="14" fill="#ffd6a5" stroke="#333" stroke-width="2.2"/>
+  </g>
+  <text x="175" y="100" class="t">seeder</text>
+  <text x="175" y="130" class="s">fake dev team</text>
+  <g filter="url(#wobble)">
+    <rect x="440" y="60" width="230" height="100" rx="14" fill="#caffbf" stroke="#333" stroke-width="2.2"/>
+  </g>
+  <text x="555" y="100" class="t">git-server</text>
+  <text x="555" y="130" class="s">fake-shop repo</text>
+  <g filter="url(#wobble)">
+    <rect x="820" y="60" width="230" height="100" rx="14" fill="#9bf6ff" stroke="#333" stroke-width="2.2"/>
+  </g>
+  <text x="935" y="100" class="t">jenkins</text>
+  <text x="935" y="130" class="s">build + deploy-prod</text>
+  <g filter="url(#wobble)">
+    <rect x="60" y="300" width="230" height="100" rx="14" fill="#e4c1f9" stroke="#333" stroke-width="2.2"/>
+  </g>
+  <text x="175" y="340" class="t">config-ui</text>
+  <text x="175" y="370" class="s">DevLake web UI</text>
+  <g filter="url(#wobble)">
+    <rect x="440" y="300" width="230" height="100" rx="14" fill="#a0c4ff" stroke="#333" stroke-width="2.2"/>
+  </g>
+  <text x="555" y="340" class="t">devlake</text>
+  <text x="555" y="370" class="s">API + DORA plugin</text>
+  <g filter="url(#wobble)">
+    <rect x="820" y="300" width="230" height="100" rx="14" fill="#fdffb6" stroke="#333" stroke-width="2.2"/>
+  </g>
+  <text x="935" y="340" class="t">mysql</text>
+  <text x="935" y="370" class="s">lake database</text>
+  <g filter="url(#wobble)">
+    <rect x="820" y="470" width="230" height="100" rx="14" fill="#ffc6ff" stroke="#333" stroke-width="2.2"/>
+  </g>
+  <text x="935" y="510" class="t">grafana</text>
+  <text x="935" y="540" class="s">DORA dashboards</text>
+  <g filter="url(#wobble)" fill="none" stroke="#333" stroke-width="2.2">
+    <path d="M290,110 L436,110" marker-end="url(#arrow)"/>
+    <path d="M670,110 L816,110" marker-end="url(#arrow)"/>
+    <path d="M175,60 C175,15 935,15 935,56" marker-end="url(#arrow)"/>
+    <path d="M250,160 L470,296" marker-end="url(#arrow)"/>
+    <path d="M640,300 L860,164" marker-end="url(#arrow)"/>
+    <path d="M670,350 L816,350" marker-end="url(#arrow)"/>
+    <path d="M935,400 L935,466" marker-end="url(#arrow)"/>
+    <path d="M290,350 L436,350" marker-end="url(#arrow)"/>
+    <path d="M175,400 L175,520 L816,520" marker-end="url(#arrow)"/>
+  </g>
+  <text x="305" y="100" class="l">git push</text>
+  <text x="690" y="100" class="l">git clone</text>
+  <text x="470" y="48" class="l">trigger build and deploy</text>
+  <text x="80" y="235" class="l">post PRs + incidents (webhook)</text>
+  <text x="770" y="250" class="l">collect builds</text>
+  <text x="690" y="340" class="l">write</text>
+  <text x="945" y="440" class="l">SQL</text>
+  <text x="300" y="340" class="l">/api</text>
+  <text x="430" y="510" class="l">/grafana</text>
+</svg>
