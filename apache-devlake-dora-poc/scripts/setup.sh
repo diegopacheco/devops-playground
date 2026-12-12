@@ -2,7 +2,7 @@
 set -euo pipefail
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/common.sh"
 
-for tool in podman podman-compose nc curl; do
+for tool in podman podman-compose kind kubectl jq nc curl; do
   command -v "$tool" >/dev/null || { echo "missing $tool, install it first" >&2; exit 1; }
 done
 ensure_machine

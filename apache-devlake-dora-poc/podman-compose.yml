@@ -100,6 +100,8 @@ services:
     image: localhost/dora-seeder:latest
     container_name: dora-seeder
     restart: "no"
+    volumes:
+      - ./.run:/run-data:ro,z
     depends_on:
       - jenkins
       - devlake

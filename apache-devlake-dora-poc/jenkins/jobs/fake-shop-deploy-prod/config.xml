@@ -42,7 +42,7 @@ rm -rf out
 javac -d out src/FakeShop.java
 java -cp out FakeShop
 echo "rolling out fake-shop $(cat VERSION) commit $GIT_COMMIT to production"
-sleep 2
+sleep 1
 if [ "$SIMULATE_FAILURE" = "true" ]; then echo "production health check failed, rollout aborted"; exit 1; fi
 echo "fake-shop $(cat VERSION) is live in production"</command>
     </hudson.tasks.Shell>

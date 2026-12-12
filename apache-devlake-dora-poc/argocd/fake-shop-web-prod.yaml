@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: fake-shop-web-prod
+  namespace: argocd
+spec:
+  project: default
+  revisionHistoryLimit: 100
+  source:
+    repoURL: git://fake-shop-git.argocd.svc.cluster.local/fake-shop.git
+    targetRevision: main
+    path: k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: fake-shop
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

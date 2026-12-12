@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fake-shop-web
+data:
+  index.html: "fake-shop 1.0.0"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fake-shop-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fake-shop-web
+  template:
+    metadata:
+      labels:
+        app: fake-shop-web
+      annotations:
+        fake-shop/version: "1.0.0"
+    spec:
+      containers:
+        - name: web
+          image: docker.io/library/nginx:1.29-alpine
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: html
+              mountPath: /usr/share/nginx/html
+      volumes:
+        - name: html
+          configMap:
+            name: fake-shop-web

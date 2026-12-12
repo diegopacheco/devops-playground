@@ -6,6 +6,7 @@ if ! podman info >/dev/null 2>&1; then
   echo "podman machine is not running, nothing to stop"
   exit 0
 fi
+stop_cluster
 compose down >/dev/null 2>&1 || true
 for service in $SERVICES; do
   if is_up "$(port_of "$service")"; then
